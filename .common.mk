@@ -149,6 +149,8 @@ ${CODE}make setup${_END}              # Alias for ${CODE}one-time-setup${_END}.
 ${CODE}make force-one-time-setup${_END} # "Force" the one time setup to run again, by first deleting ${CODE}.venv${_END}.
 ${CODE}make force-setup${_END}        # Alias for ${CODE}force-one-time-setup${_END}.
 
+${CODE}make release${_END}            # Drives the ${CODE}tools/create-release.sh${_END} script to create a repo release.
+
 ${CODE}make unit-tests${_END}         # Run the unit test suite.
 ${CODE}make tests${_END}              # Alias for ${CODE}unit-tests${_END}.
 ${CODE}make clean${_END}              # Remove built artifacts, temporary files, etc.
@@ -395,6 +397,13 @@ type-check-watch-command-default::
             . || exit 0; \
          sleep 1; \
     done
+
+# Create a release in the GitHub repo. The scripts used will prompt for details required.
+
+.PHONY: release
+release::
+	@echo "Creating a new GitHub repo release:"
+	tools/create-release.sh
 
 .PHONY: one-time-setup clean-setup uninstall-uv install-dev-dependencies install-brew-commands
 .PHONY: force-setup force-one-time-setup rm-venv

@@ -3,7 +3,7 @@
 # Checks that all external links, those starting with http*, have "targets".
 #---------------------------------------------------------------------------
 
-default_path="website"
+default_path="docs"
 
 SCRIPT=$0
 DIR=$(dirname $SCRIPT)

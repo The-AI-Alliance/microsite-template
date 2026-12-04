@@ -36,7 +36,7 @@ For general documentation changes:
 For changes to the GitHub Pages website in the `docs/` directory:
 
 - [ ] I have verified the website builds successfully, i.e., `make view-local` runs without errors.
-- [ ] I have checked that external links have `target="..."` specifications by running `./check-external-links.sh` and fixed any missing cases. (This tool doesn't add missing links nor does it verify the links are valid.)
+- [ ] I have checked that external links have `target="..."` specifications by running `tools/check-external-links.sh` and fixed any missing cases. (This tool doesn't add missing links nor does it verify the links are valid.)
 
 For code changes:
 
